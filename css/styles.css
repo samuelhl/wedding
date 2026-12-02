@@ -107,25 +107,28 @@ body.menu-open { overflow: hidden; }
 .scallop { position: relative; }
 .scallop::before { content: ""; position: absolute; left: 0; right: 0; top: -19px; height: 20px; background: var(--edge) repeat-x bottom left / 40px 20px; }
 .hero.scallop::before { display: none; }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0z' fill='%23fcfbfb'/%3E%3C/svg%3E") repeat-x bottom left / 40px 20px; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0z' fill='%23e4f1f3'/%3E%3C/svg%3E") repeat-x bottom left / 40px 20px; }
 
 /* Section headings */
 section.block { padding: clamp(4.5rem, 10vw, 8rem) 1.25rem; }
 .wrap { max-width: 62rem; margin: 0 auto; }
 .head { text-align: center; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .head h2 { font-family: var(--display); font-weight: 400; font-variation-settings: "opsz" 100; text-transform: uppercase; font-size: clamp(3rem, 11vw, 5rem); line-height: 1; color: var(--primary-deep); letter-spacing: .01em; }
-.head .sub { margin-top: .6rem; font: italic 500 clamp(1.2rem, 3.4vw, 1.5rem)/1.35 var(--serif); color: var(--accent); }
+.head .sub { margin-top: .6rem; text-wrap: balance; font: italic 500 clamp(1.2rem, 3.4vw, 1.5rem)/1.35 var(--serif); color: var(--accent); }
 .orn { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: 1.4rem; color: var(--primary); }
 .orn::before, .orn::after { content: ""; width: clamp(2.5rem, 12vw, 5rem); height: 1px; background: currentColor; }
 .orn svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
 .on-pink .orn { color: #fff; }
-.on-pink .head .sub { color: var(--primary-deep); }
+/* a touch deeper than --accent so the purple subtitle stays legible on the pink band */
+.on-pink .head .sub { color: #6763b3; }
 .lead { text-align: center; max-width: 38rem; margin: 0 auto 2.5rem; font-size: 1.3rem; }
 .floral { background: linear-gradient(rgba(252,251,251,.84), rgba(252,251,251,.84)), url("../images/floral.jpg") center/600px repeat; }
 .pink { background: var(--pink); --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0z' fill='%23f0d6de'/%3E%3C/svg%3E"); }
 
 /* Countdown */
-.save { padding: 4.5rem 1.25rem 3rem; text-align: center; }
+/* the date sits on its own pale band, like the other sections; the venue section below opens with a paper-coloured scallop */
+.save { padding: 4.5rem 1.25rem; text-align: center; background: var(--primary-soft); }
+.paper-edge { --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0z' fill='%23fcfbfb'/%3E%3C/svg%3E"); }
 .save h2 { font: 700 .8rem var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--accent); }
 .save .big { margin: .8rem 0 2rem; font-size: clamp(1.5rem, 5.2vw, 2.5rem); text-wrap: balance; font-weight: 700; color: var(--primary-deep); line-height: 1.2; }
 .save .big em { font-weight: 500; }
@@ -188,9 +191,8 @@ section.block { padding: clamp(4.5rem, 10vw, 8rem) 1.25rem; }
 }
 
 /* Dress */
-section.block#vestimenta { padding-block: clamp(3.5rem, 7vw, 5rem); }
-#vestimenta .head { margin-bottom: 1.75rem; }
-#vestimenta .head h2 { font-size: clamp(2.6rem, 8vw, 4rem); }
+section.block.dress-block { padding-block: clamp(3.5rem, 7vw, 5rem); }
+.dress-block .head { margin-bottom: 1.75rem; }
 .dress { max-width: 40rem; margin: 0 auto; background: rgba(255,255,255,.92); border: 1px solid var(--primary); border-radius: 22px; padding: 1.4rem clamp(1.1rem, 4vw, 2rem); }
 .dress-notes { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 .dress-notes li { display: flex; align-items: flex-start; gap: .75rem; font-size: 1.05rem; line-height: 1.45; }
@@ -198,7 +200,7 @@ section.block#vestimenta { padding-block: clamp(3.5rem, 7vw, 5rem); }
 .dress-notes svg { width: 1.25em; height: 1.25em; color: var(--accent); margin-top: .12em; }
 
 /* Hotels */
-#alojamiento { background: var(--primary-soft); }
+.stay { background: var(--primary-soft); }
 .featured-hotel { display: grid; background: #fff; border: 1px solid var(--primary-deep); border-radius: 32px; outline: 5px solid var(--primary); outline-offset: 8px; overflow: hidden; margin: 0 8px 4rem; box-shadow: 0 24px 50px rgba(47,106,117,.22); }
 .featured-hotel .photo { min-height: 240px; }
 .featured-hotel .body { padding: 2.25rem 1.75rem; display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; justify-content: center; }
@@ -230,11 +232,6 @@ section.block#vestimenta { padding-block: clamp(3.5rem, 7vw, 5rem); }
 .rsvp-box .small { margin-top: 1.25rem; font: 500 .8rem var(--sans); letter-spacing: .04em; color: #666; }
 .rsvp-box .signoff { margin-top: 1.75rem; text-wrap: balance; font: 400 clamp(1.7rem, 6vw, 2.2rem)/1.2 var(--script); color: var(--accent); }
 
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
-.contact-card { text-align: center; background: #fff; border: 1px solid var(--primary); border-radius: 18px; padding: 1.5rem; }
-.contact-card h3 { font-size: 1.5rem; color: var(--primary-deep); }
-.contact-card p { margin-top: .3rem; font-family: var(--sans); font-size: .85rem; letter-spacing: .06em; }
 
 footer { text-align: center; background: var(--primary-ink); color: var(--pink); padding: 3.5rem 1.25rem; }
 footer .script { font: 400 3rem/1 var(--script); }
